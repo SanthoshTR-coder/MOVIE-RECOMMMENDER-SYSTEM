@@ -1,0 +1,21 @@
+
+{% extends "base.html" %}
+{% block content %}
+  <section class="about-section">
+    <h1>About This Project</h1>
+    <p>
+      This mini project demonstrates a simple <strong>Movie Recommendation System</strong>
+      built using <strong>Flask</strong> (backend), <strong>HTML/CSS</strong> (frontend),
+      and a <strong>content-based filtering</strong> machine learning model.
+    </p>
+    <ul>
+      <li>Domain: Big Data / Recommendation Systems</li>
+      <li>Dataset: Sample of MovieLens-style movies and ratings</li>
+      <li>Algorithm: TF-IDF on genres + cosine similarity</li>
+    </ul>
+    <p>
+      For a full big-data setup, this prototype can be extended to use the complete
+      MovieLens dataset with millions of ratings, and integrated with Apache Spark or Hadoop.
+    </p>
+  </section>
+{% endblock %}

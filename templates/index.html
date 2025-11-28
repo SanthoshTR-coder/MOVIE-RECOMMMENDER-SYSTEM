@@ -1,0 +1,52 @@
+
+{% extends "base.html" %}
+{% block content %}
+  <section class="hero">
+    <h1>Movie Recommendation System</h1>
+    <p>Search for a movie and get similar movie recommendations based on genres and ratings.</p>
+  </section>
+
+  <section class="search-section">
+    <form method="POST" class="search-form">
+      <input
+        type="text"
+        name="movie_title"
+        placeholder="Enter a movie title, e.g., Toy Story"
+        value="{{ query_title or '' }}"
+      >
+      <button type="submit">Get Recommendations</button>
+      <button type="submit" name="surprise_me" value="1" class="secondary">Surprise Me</button>
+    </form>
+
+    {% if error_message %}
+      <div class="alert alert-error">
+        {{ error_message }}
+      </div>
+    {% endif %}
+  </section>
+
+  {% if recommendations %}
+    <section class="results-section">
+      <h2>Recommendations for: <span class="highlight">{{ query_title }}</span></h2>
+      <div class="cards">
+        {% for movie in recommendations %}
+          <div class="card">
+            <h3>{{ movie.title }}</h3>
+            <p class="genres">{{ movie.genres }}</p>
+            <p class="meta">
+              Avg Rating: {{ "%.2f"|format(movie.avg_rating or 0) }} |
+              Ratings Count: {{ "%.0f"|format(movie.rating_count or 0) }}
+            </p>
+            <p class="similarity">
+              Similarity Score: {{ "%.3f"|format(movie.similarity_score or 0) }}
+            </p>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+  {% elif query_title and not error_message %}
+    <section class="results-section">
+      <p>No recommendations could be generated.</p>
+    </section>
+  {% endif %}
+{% endblock %}
